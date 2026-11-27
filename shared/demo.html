@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Démo : base commune</title>
+</head>
+<body>
+  <h1 data-cv="profil.nom"></h1>
+  <p data-cv="profil.titre"></p>
+  <p data-cv="profil.resume"></p>
+
+  <h2>Contact</h2>
+  <p data-cv="contact.email"></p>
+  <p><a data-cv-href="contact.linkedin" data-cv="contact.linkedin"></a></p>
+  <p><a data-cv-href="contact.github" data-cv="contact.github"></a></p>
+
+  <h2>Compétences</h2>
+  <div data-cv-section="competences"></div>
+
+  <h2>Qualités</h2>
+  <ul data-cv-section="qualites"></ul>
+
+  <h2>Expériences</h2>
+  <div data-cv-section="experiences"></div>
+
+  <h2>Formations</h2>
+  <div data-cv-section="formations"></div>
+
+  <h2>Projets</h2>
+  <div data-cv-section="projets"></div>
+
+  <script src="../data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
