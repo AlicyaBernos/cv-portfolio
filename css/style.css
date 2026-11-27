@@ -1,0 +1,289 @@
+/* Design 1 : moderne et épuré. Fond clair, beaucoup d'espace, une seule couleur d'accent. */
+
+:root {
+  --couleur-texte: #1f2937;
+  --couleur-fond: #fafafa;
+  --couleur-carte: #ffffff;
+  --couleur-accent: #1d4ed8;
+  --couleur-discret: #4b5563;
+  --espace: 1.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+}
+
+a {
+  color: var(--couleur-accent);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 3px;
+}
+
+.conteneur {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--espace);
+}
+
+/* En-tête fixe avec menu */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+}
+
+.entete__ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+}
+
+.entete__marque {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: var(--couleur-accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Accueil */
+.accueil {
+  padding: 5rem 0 4rem;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 60%);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.accueil::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 4px;
+  margin-bottom: 1.5rem;
+  border-radius: 2px;
+  background: var(--couleur-accent);
+}
+
+.accueil__pre {
+  margin: 0 0 0.5rem;
+  color: var(--couleur-accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.875rem;
+}
+
+.accueil h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.accueil__titre {
+  margin: 0.75rem 0 0;
+  font-size: 1.25rem;
+  color: var(--couleur-discret);
+}
+
+.accueil__resume {
+  max-width: 62ch;
+  margin: 1.5rem 0 0;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.navigation a {
+  position: relative;
+  padding: 0.5rem 0.75rem;
+  color: var(--couleur-texte);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navigation a::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background: var(--couleur-accent);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.navigation a:hover,
+.navigation a:focus-visible {
+  color: var(--couleur-accent);
+}
+
+.navigation a:hover::after,
+.navigation a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Sections */
+main section {
+  padding: 4rem 0 1rem;
+}
+
+main h2 {
+  margin: 0 0 2rem;
+  font-size: 1.75rem;
+}
+
+main h3 {
+  margin: 2rem 0 1rem;
+  font-size: 1.125rem;
+  color: var(--couleur-accent);
+}
+
+/* Cartes : compétences, projets */
+.grille {
+  display: grid;
+  gap: var(--espace);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.grille > div,
+.grille > article {
+  padding: var(--espace);
+  background: var(--couleur-carte);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grille > div:hover,
+.grille > article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.1);
+}
+
+/* Les ancres ne passent pas sous l'en-tête fixe */
+main section[id] {
+  scroll-margin-top: 5rem;
+}
+
+.grille h3 {
+  margin-top: 0;
+}
+
+.grille ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.grille h3 + p {
+  margin-top: 0;
+}
+
+/* Qualités */
+.qualites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qualites li {
+  padding: 0.25rem 0.75rem;
+  background: #e0e7ff;
+  border-radius: 999px;
+}
+
+/* Parcours : expériences et formations */
+.liste {
+  display: grid;
+  gap: var(--espace);
+}
+
+.liste > article {
+  padding: var(--espace);
+  background: var(--couleur-carte);
+  border-left: 4px solid var(--couleur-accent);
+  border-radius: 8px;
+}
+
+.liste h3 {
+  margin: 0 0 0.25rem;
+  color: var(--couleur-texte);
+  font-size: 1.125rem;
+}
+
+.liste p {
+  margin: 0.25rem 0;
+  color: var(--couleur-discret);
+}
+
+.liste ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+}
+
+/* Contact */
+.contact {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.contact__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.contact__logo {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+section#contact {
+  padding-bottom: 5rem;
+}
+
+/* Petits écrans */
+@media (max-width: 600px) {
+  :root {
+    --espace: 1rem;
+  }
+
+  .accueil {
+    padding: 3rem 0 2.5rem;
+  }
+
+  main section {
+    padding-top: 3rem;
+  }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alicya Bernos – CV</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur entete__ligne">
+      <a class="entete__marque" href="#accueil">CV</a>
+      <nav class="navigation" aria-label="Sections du CV">
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <header class="accueil" id="accueil">
+    <div class="conteneur">
+      <p class="accueil__pre">Bienvenue, je suis</p>
+      <h1 data-cv="profil.nom"></h1>
+      <p class="accueil__titre" data-cv="profil.titre"></p>
+      <p class="accueil__resume" data-cv="profil.resume"></p>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <section id="competences" aria-labelledby="titre-competences">
+      <h2 id="titre-competences">Compétences</h2>
+      <div class="grille" data-cv-section="competences"></div>
+      <h3>Qualités</h3>
+      <ul class="qualites" data-cv-section="qualites"></ul>
+    </section>
+
+    <section id="projets" aria-labelledby="titre-projets">
+      <h2 id="titre-projets">Projets</h2>
+      <div class="grille" data-cv-section="projets"></div>
+    </section>
+
+    <section id="parcours" aria-labelledby="titre-parcours">
+      <h2 id="titre-parcours">Parcours</h2>
+      <h3>Expériences</h3>
+      <div class="liste" data-cv-section="experiences"></div>
+      <h3>Formations</h3>
+      <div class="liste" data-cv-section="formations"></div>
+    </section>
+
+    <section id="contact" aria-labelledby="titre-contact">
+      <h2 id="titre-contact">Contact</h2>
+      <ul class="contact">
+        <li class="contact__item">
+          <img class="contact__logo" src="images/signe-linkedin.png" alt="">
+          <a data-cv-href="contact.linkedin" data-cv="contact.linkedin"></a>
+        </li>
+        <li class="contact__item">
+          <img class="contact__logo" src="images/logo-github.png" alt="">
+          <a data-cv-href="contact.github" data-cv="contact.github"></a>
+        </li>
+        <li class="contact__item" data-cv="contact.email"></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="shared/app.js"></script>
+</body>
+</html>
