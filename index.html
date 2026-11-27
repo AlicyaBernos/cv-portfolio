@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV &amp; Portfolio | Alicya Bernos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#accueil" aria-label="Retour à l'accueil">AB<span aria-hidden="true">✳</span></a>
+      <nav aria-label="Navigation principale">
+        <ul class="navigation">
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#contact">Contact <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section id="accueil" class="hero wrap">
+      <div class="hero-intro">
+        <p class="eyebrow"><span aria-hidden="true">✳</span> CV &amp; Portfolio</p>
+        <h1 data-cv="profil.nom"></h1>
+        <p class="hero-title" data-cv="profil.titre"></p>
+        <a class="button button-dark" href="#projets">Découvrir mes projets <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-aside">
+        <span class="star" aria-hidden="true">✳</span>
+        <p class="aside-label">À propos /</p>
+        <p data-cv="profil.resume"></p>
+        <a class="text-link" href="#contact">Parlons ensemble <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <span>Créer</span><span>✳</span><span>Apprendre</span><span>✳</span><span>Imaginer</span><span>✳</span><span>Développer</span>
+    </div>
+
+    <section id="competences" class="section wrap">
+      <div class="section-title">
+        <p class="eyebrow">01 / savoir-faire</p>
+        <h2>Mes<br><span class="skills-heading">compétences<span class="dot">.</span></span></h2>
+        <p>Les outils et les méthodes qui accompagnent mes projets.</p>
+      </div>
+      <div class="section-content">
+        <div class="skill-cards" data-cv-section="competences"></div>
+        <div class="qualities">
+          <h3>Mes qualités <span aria-hidden="true">✳</span></h3>
+          <ul data-cv-section="qualites"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets" class="projects-section">
+      <div class="section wrap">
+        <div class="section-title">
+          <p class="eyebrow">02 / réalisations</p>
+          <h2>Mes<br>projets<span class="dot">.</span></h2>
+          <p>Un aperçu de mes travaux.</p>
+        </div>
+        <div class="project-cards section-content" data-cv-section="projets"></div>
+      </div>
+    </section>
+
+    <section id="parcours" class="section wrap">
+      <div class="section-title">
+        <p class="eyebrow">03 / mon histoire</p>
+        <h2>Mon<br>parcours<span class="dot">.</span></h2>
+        <p>Les expériences et formations qui me font avancer.</p>
+      </div>
+      <div class="section-content journey">
+        <div>
+          <h3>Expériences</h3>
+          <div class="journey-list" data-cv-section="experiences"></div>
+        </div>
+        <div>
+          <h3>Formations</h3>
+          <div class="journey-list" data-cv-section="formations"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="wrap contact-layout">
+        <div>
+          <p class="eyebrow">04 / contact</p>
+          <h2>On reste<br>en contact<span class="dot"> ?</span></h2>
+          <p>Retrouvez-moi par e-mail ou sur mes réseaux professionnels.</p>
+        </div>
+        <ul class="contact-list">
+          <li><span>E-mail</span><span data-cv="contact.email"></span></li>
+          <li><span>LinkedIn</span><a data-cv-href="contact.linkedin" data-cv="contact.linkedin"></a></li>
+          <li><span>GitHub</span><a data-cv-href="contact.github" data-cv="contact.github"></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>CV &amp; Portfolio <span aria-hidden="true">✳</span> Alicya Bernos</p>
+    <a href="#accueil">Retour en haut ↑</a>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="shared/app.js"></script>
+</body>
+</html>
