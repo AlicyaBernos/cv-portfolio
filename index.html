@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Alicya Bernos | CV &amp; Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#accueil" aria-label="Retour à l'accueil">AB<span>.</span></a>
+      <nav aria-label="Navigation principale">
+        <ul class="navigation">
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section id="accueil" class="hero container">
+      <p class="eyebrow"><span aria-hidden="true">&gt; </span>Bienvenue sur mon portfolio</p>
+      <h1 data-cv="profil.nom"></h1>
+      <p class="hero-title" data-cv="profil.titre"></p>
+      <p class="hero-summary" data-cv="profil.resume"></p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#projets">Découvrir mes projets <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href="#contact">Me contacter</a>
+      </div>
+      <div class="hero-decoration" aria-hidden="true">{&nbsp; }</div>
+    </section>
+
+    <section id="competences" class="section container">
+      <div class="section-heading">
+        <p class="section-number">01 / savoir-faire</p>
+        <h2>Compétences</h2>
+        <p>Les outils et les méthodes que j'utilise pour donner vie aux projets.</p>
+      </div>
+      <div class="cards skills" data-cv-section="competences"></div>
+      <div class="qualities">
+        <h3>Qualités</h3>
+        <ul data-cv-section="qualites"></ul>
+      </div>
+    </section>
+
+    <section id="projets" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-number">02 / réalisations</p>
+          <h2>Projets</h2>
+          <p>Une sélection de projets et de travaux.</p>
+        </div>
+        <div class="cards projects" data-cv-section="projets"></div>
+      </div>
+    </section>
+
+    <section id="parcours" class="section container">
+      <div class="section-heading">
+        <p class="section-number">03 / mon parcours</p>
+        <h2>Expériences &amp; formations</h2>
+        <p>Les expériences et les apprentissages qui construisent mon parcours.</p>
+      </div>
+      <div class="journey">
+        <div>
+          <h3 class="journey-title">Expériences</h3>
+          <div class="timeline" data-cv-section="experiences"></div>
+        </div>
+        <div>
+          <h3 class="journey-title">Formations</h3>
+          <div class="timeline" data-cv-section="formations"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="contact-box">
+          <p class="section-number">04 / contact</p>
+          <h2>Restons en contact<span class="accent">.</span></h2>
+          <p>Retrouvez-moi par e-mail ou sur mes réseaux professionnels.</p>
+          <ul class="contact-list">
+            <li><span>E-mail</span><span data-cv="contact.email"></span></li>
+            <li><span>LinkedIn</span><a data-cv-href="contact.linkedin" data-cv="contact.linkedin"></a></li>
+            <li><span>GitHub</span><a data-cv-href="contact.github" data-cv="contact.github"></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>CV &amp; Portfolio <span aria-hidden="true">/</span> Alicya Bernos</p>
+    <a href="#accueil">Retour en haut ↑</a>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="shared/app.js"></script>
+</body>
+</html>
