@@ -111,5 +111,23 @@
 
   <script src="data.js"></script>
   <script src="shared/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll('[data-cv-section="experiences"] > article').forEach(function (article, index) {
+        if (CV_DATA.experiences[index].entreprise === "Orange") {
+          var titre = article.querySelector("h3");
+          var logo = document.createElement("img");
+          logo.className = "company-logo";
+          logo.src = "images/images.orange_logo.png";
+          logo.alt = "";
+          logo.width = 48;
+          logo.height = 48;
+          logo.loading = "lazy";
+          titre.classList.add("experience-heading");
+          titre.appendChild(logo);
+        }
+      });
+    });
+  </script>
 </body>
 </html>

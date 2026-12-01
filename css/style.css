@@ -344,6 +344,21 @@ section[id] {
   gap: 2rem;
 }
 
+.experience-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.company-logo {
+  display: block;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
 .journey > div > h3 {
   display: inline-block;
   padding: 0.5rem 0.85rem;
