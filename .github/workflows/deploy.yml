@@ -1,0 +1,79 @@
+name: Publier un template sur GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      template:
+        description: Template à publier
+        required: true
+        type: choice
+        default: template-1
+        options:
+          - template-1
+          - template-2
+          - template-3
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Vérifier et préparer le site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Récupérer le template choisi
+        uses: actions/checkout@v6
+        with:
+          ref: refs/heads/${{ inputs.template }}
+          path: template
+          persist-credentials: false
+
+      - name: Vérifier les fichiers obligatoires
+        shell: bash
+        run: |
+          for file in index.html data.js; do
+            if [ ! -f "template/$file" ]; then
+              echo "::error file=template/$file::Fichier obligatoire absent : $file. Publication annulée."
+              exit 1
+            fi
+          done
+
+      - name: Configurer GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Préparer les fichiers publics
+        run: |
+          mkdir _site
+          rsync --archive \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='*.md' \
+            --exclude='*.Zone.Identifier' \
+            --exclude='/shared/demo.html' \
+            template/ _site/
+
+      - name: Transmettre le site à publier
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    name: Publier le site
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Déployer sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
